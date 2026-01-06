@@ -1,0 +1,16 @@
+# Global Settings
+
+paths:
+  data_dir: "data"
+  logs_dir: "logs"
+
+api_keys:
+  # SECURITY WARNING: Do not hardcode real keys here if committing to Git.
+  # Use environment variables in production.
+  alpaca:
+    key_id: "YOUR_KEY_ID"
+    secret_key: "YOUR_SECRET_KEY"
+    base_url: "https://paper-api.alpaca.markets"
+
+logging:
+  level: "INFO"

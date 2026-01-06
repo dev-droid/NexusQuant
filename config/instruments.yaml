@@ -1,0 +1,18 @@
+# Instrument Universe
+
+universes:
+  sp500_top10:
+    - AAPL
+    - MSFT
+    - GOOGL
+    - AMZN
+    - NVDA
+    - TSLA
+    - META
+    - BRK.B
+    - UNH
+    - JNJ
+
+  crypto_majors:
+    - BTC-USD
+    - ETH-USD

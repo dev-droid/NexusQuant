@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+.Python
+env/
+venv/
+.env
+
+# Distribution / Packaging
+dist/
+build/
+*.egg-info/
+
+# Unit Test / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+
+# Local Data (Crucial for Quant)
+# Ignore local data storage but keep gitkeep if exists
+data/*
+!data/.gitkeep
+logs/*
+
+# Local Config override
+config/local_settings.yaml
+config/secrets.yaml
+
+# OS
+.DS_Store
+Thumbs.db

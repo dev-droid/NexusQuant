@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Jupyter Lab for Research
+  lab:
+    build: .
+    container_name: quant_lab
+    command: jupyter lab --ip=0.0.0.0 --allow-root --NotebookApp.token=''
+    volumes:
+      - .:/app
+      - ./data:/app/data
+    ports:
+      - "8888:8888"
+    environment:
+      - PYTHONPATH=/app/src
+    restart: always
+
+  # Backtest Execution Runner
+  backtest:
+    build: .
+    container_name: quant_backtest
+    command: python run_backtest_example.py
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app/src
+    profiles: ["batch"] 
+
+  # Data Service / Cache Inspection (Optional shell)
+  shell:
+    build: .
+    command: bash
+    volumes:
+      - .:/app
+    stdin_open: true
+    tty: true

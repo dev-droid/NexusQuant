@@ -1,0 +1,38 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.10.11, pytest-7.3.1, pluggy-1.0.0
+benchmark: 4.0.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: F:\antigravity\jr\python-quant-platform
+plugins: anyio-4.12.0, asyncio-0.21.0, benchmark-4.0.0, cov-4.0.0, integration-0.2.3, mock-3.10.0
+asyncio: mode=strict
+collected 8 items
+
+tests\test_backtest_integration.py ..                                    [ 25%]
+tests\test_data_service.py FF                                            [ 50%]
+tests\test_factors.py ..                                                 [ 75%]
+tests\test_metrics.py ..                                                 [100%]
+
+================================== FAILURES ===================================
+____________________ TestDataService.test_fetch_and_cache _____________________
+tests\test_data_service.py:23: in test_fetch_and_cache
+    df = self.service.get_data(symbol, start, end, use_cache=True)
+src\quant_platform\data_service\service.py:53: in get_data
+    clean_data = self.processor.clean_ohlcv(raw_data)
+src\quant_platform\data_service\processor.py:26: in clean_ohlcv
+    df = df.dropna(subset=['Close', 'Volume'])
+C:\Users\Dev-D\AppData\Local\Programs\Python\Python310\lib\site-packages\pandas\core\frame.py:6692: in dropna
+    raise KeyError(np.array(subset)[check].tolist())
+E   KeyError: ['Close', 'Volume']
+_______________________ TestDataService.test_processor ________________________
+tests\test_data_service.py:45: in test_processor
+    self.assertEqual(len(cleaned), 2) # Should remove 1 duplicate
+E   AssertionError: 3 != 2
+============================== warnings summary ===============================
+tests\test_backtest_integration.py:7
+  F:\antigravity\jr\python-quant-platform\tests\test_backtest_integration.py:7: PytestCollectionWarning: cannot collect test class 'TestStrats' because it has a __init__ constructor (from: tests/test_backtest_integration.py)
+    class TestStrats(BaseStrategy):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_data_service.py::TestDataService::test_fetch_and_cache - Ke...
+FAILED tests/test_data_service.py::TestDataService::test_processor - Assertio...
+=================== 2 failed, 6 passed, 1 warning in 5.24s ====================
